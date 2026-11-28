@@ -153,7 +153,7 @@
 
 ### P3.5 Kenaikan, rapor, dan penilaian TK
 
-**Status: Migrasi, model, dan service selesai (belum diuji tes di PostgreSQL).**
+**Status: P3.5 Selesai — diverifikasi PostgreSQL (`sifa_test`).**
 
 - [x] **Migrasi:** `2026_12_03_000000_buat_tabel_kenaikan_rapor_tk.php` — 14 tabel (`perkembangan_siswa`, `keputusan_kenaikan`, `rapor_templat`, `rapor_templat_bagian`, `rapor`, `rapor_butir`, `tk_aspek`, `tk_indikator`, `tk_tema`, `tk_observasi`, `tk_ceklis_capaian`, `tk_hasil_karya`, `tk_asesmen_semester`, `tk_refleksi_orang_tua`) dengan FK eksplisit, `BerLingkupCabang`, unique constraint, check constraint.
 - [x] **Model:** 14 model baru (`PerkembanganSiswa`, `KeputusanKenaikan`, `RaporTemplat`, `RaporTemplatBagian`, `Rapor`, `RaporButir`, `TkAspek`, `TkIndikator`, `TkTema`, `TkObservasi`, `TkCeklisCapaian`, `TkHasilKarya`, `TkAsesmenSemester`, `TkRefleksiOrangTua`) extends `BaseModel`, FK eksplisit, cast decimal/date/array.
@@ -161,8 +161,8 @@
 - [x] **Exception domain:** `KenaikanKelasException`, `RaporException`, `PenilaianTkException` di `app/Exceptions/Akademik/`.
 - [x] **Event:** `KenaikanKelasDitetapkan` (dispatch setelah `DB::afterCommit`).
 - [x] **Service:** `KenaikanKelasService` (`tetapkanKeputusan`, `ubahKeputusan`, `bentukRombelTahunBerikutnya`), `RaporService` (`buatDraft`, `verifikasi`, `terbitkan`), `PenilaianTkService` (`catatObservasi`, `catatCeklisCapaian`, `catatHasilKarya`, `susunAsesmenSemester`, `finalisasiAsesmen`). Semua pakai `DB::transaction`, isolasi cabang via `CabangKonteks`, idempoten.
-- [ ] **Tes:** `tests/Feature/AkademikKenaikanRaporTkTest.php` dibuat (belum dijalankan di PostgreSQL).
-- [ ] **Filament Resource:** belum dibuat.
+- [x] **Tes:** `tests/Feature/AkademikKenaikanRaporTkTest.php` — 13 tes semua lolos PostgreSQL (`sifa_test`). Total suite akademik: 55 tes lolos, 126 asersi.
+- [x] **Filament Resource:** 14 resource terdaftar via `discoverResources` di `SchoolPanelProvider`. 14 halaman List/Create/Edit dibuat: `PerkembanganSiswa`, `KeputusanKenaikan`, `RaporTemplat`, `RaporTemplatBagian`, `Rapor`, `RaporButir`, `TkAspek`, `TkIndikator`, `TkTema`, `TkObservasi`, `TkCeklisCapaian`, `TkHasilKarya`, `TkAsesmenSemester`, `TkRefleksiOrangTua`. Semua resource mengimplementasikan `canCreate()` dengan `CabangKonteks::punyaPeran()` dan `getEloquentQuery()` dengan `withoutGlobalScopes()`.
 - [ ] `v_linimasa_siswa` ditunda setelah Kesiswaan ada.
 - [ ] **Bloker:** contoh rapor TK/SD/SMP dan kurikulum yayasan masih terbuka. Jangan kunci template produksi sebelum diterima.
 
